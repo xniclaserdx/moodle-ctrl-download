@@ -10,7 +10,7 @@ The extension recognizes Moodle pages automatically, even if your school calls i
 
 - The link dims while the extension fetches the file.
 - The extension uses the filename supplied by Moodle. If Moodle omits it, the extension uses the last part of the file URL.
-- If the request fails or Moodle returns an HTML page, such as a login page, the extension tries to open the original link in a new tab.
+- If the download fails or Moodle returns a login page, click **Open original link** in the message to open it in a new tab.
 
 ## Privacy
 

@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Ctrl+Click Download",
-  "version": "1.0.0",
-  "description": "Ctrl+click a file link in Moodle™ to download it directly. On macOS, use Cmd+click.",
+  "version": "1.1.0",
+  "description": "Ctrl+click a file link in Moodle to download it directly. On macOS, use Cmd+click.",
   "content_scripts": [
     {
-      "matches": ["https://moodle.hsnr.de/*"],
+      "matches": ["https://*/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

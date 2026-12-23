@@ -2,6 +2,14 @@
 (() => {
   'use strict';
 
+  // Moodle can run on any domain, including under a path such as /learn/.
+  const moodlePage = document.querySelector(
+    'body[id^="page-"][class*="pagelayout-"], ' +
+    'link[rel="stylesheet"][href*="/theme/styles.php"], ' +
+    'script[src*="/lib/javascript.php/"]'
+  );
+  if (!moodlePage) return;
+
   function getFilename(response) {
     const cd = response.headers.get('Content-Disposition') || '';
     const star = cd.match(/filename\*\s*=\s*(?:UTF-8'')?([^;]+)/i);
@@ -42,7 +50,7 @@
       setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     } catch (err) {
       console.warn('[Ctrl+Click Download] Download failed. Opening the link in a new tab.', err);
-      window.open(link.href, '_blank');
+      window.open(link.href, '_blank', 'noopener');
     } finally {
       link.style.opacity = oldOpacity;
       link.style.cursor = oldCursor;
@@ -50,16 +58,17 @@
   }
 
   document.addEventListener('click', (e) => {
-    if (e.button !== 0 || !(e.ctrlKey || e.metaKey)) return;
+    if (!e.isTrusted || e.button !== 0 || !(e.ctrlKey || e.metaKey)) return;
 
     const link = e.target.closest('a[href]');
     if (!link) return;
 
     const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin) return;
+    if (url.protocol !== 'https:' || url.origin !== location.origin) return;
 
     const isResource = url.pathname.endsWith('/mod/resource/view.php');
-    const isPluginfile = url.pathname.includes('/pluginfile.php/');
+    const isPluginfile = url.pathname.includes('/pluginfile.php/') ||
+      (url.pathname.endsWith('/pluginfile.php') && url.searchParams.has('file'));
     if (!isResource && !isPluginfile) return;
 
     e.preventDefault();
